@@ -9,7 +9,14 @@ def rd(f):
     return io.open(os.path.join(BASE, f), encoding="utf-8").read()
 
 html = rd("template.html")
-data = rd("data.js").strip()
+import sys
+if '--private' in sys.argv:
+    OUTD = os.path.join(OUTD, 'private')
+    with io.open(os.path.join(OUTD, 'data.js'), encoding='utf-8') as fh:
+        data = fh.read().strip()
+    html = html.replace('href="使用说明.html"', 'href="../使用说明.html"')
+else:
+    data = rd("data.js").strip()
 
 MODS = [
     ("/*__PANEL_CSS__*/",   rd("panel.css"),  "panel.css"),

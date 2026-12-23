@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>碎银使用说明</title>
+<style>body{max-width:44em;margin:6vh auto;padding:1rem;font:17px/1.8 system-ui;color:#173943}code{background:#ecf5f4;padding:.2em}h2{color:#176c65}</style>
+<h1>碎银使用说明</h1><p>公开看板使用虚构数据。点击月份或支付渠道查看明细。投资页填写的数值保存在当前浏览器，换设备前请自行备份。</p>
+<h2>生成自己的看板</h2><p>在项目根目录运行 <code>python -m pip install -r requirements.txt</code>。以下脚本位于 02-账单看板/源码，依次使用 Python 运行。</p>
+<ol><li>将微信官方 xlsx、支付宝交易明细*.csv 和记账应用的微信账单.xls 放在根目录下的 01-原始账单 文件夹。旧版校园卡数据放在源码目录的 _一卡通流水.json，无记录时填写空数组 []。可选的银行文件名为中行流水.pdf、农商行流水.pdf。表头和格式需与解析器一致。</li>
+<li>运行 build_merged_workbook.py 生成工作簿。可用环境变量 CAMPUS_PAYEE 指定学校收款方。merge_card.py 是旧表迁移工具，会直接修改工作簿，请勿重复运行。</li>
+<li>运行 export_site_data.py，可用环境变量 SCHOOL_START 指定学期开始日期（YYYY-MM-DD）。再运行 <code>python build_site.py --private</code>。</li></ol>
+<p>打开 02-账单看板/private/账单看板.html。此文件内嵌完整流水，请勿分享。原始账单、工作簿和导出文件均应留在本机。</p></html>

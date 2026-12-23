@@ -5,3 +5,11 @@
 __pycache__/
 pylib/
 _一卡通流水.json
+
+private/
+*.pdf
+*.zip
+*.json
+*.db
+*.sqlite*
+.env*

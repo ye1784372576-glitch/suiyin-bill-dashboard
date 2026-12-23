@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>碎银 · 个人账本 2023-2026</title>
+<script>
+try {
+  if (localStorage.getItem('suiyin.theme') === 'warm') {
+    document.documentElement.dataset.theme = 'warm';
+  }
+} catch {}
+</script>
 <style>
 :root{
   --bg:#0b0f14; --panel:#121821; --panel2:#161e29; --bd:#202b3a;
@@ -231,8 +238,8 @@ nav button{flex:0 0 auto}
 .ins .s b{color:var(--tx);font-weight:600}
 
 /* ---------- 消费日历 ---------- */
-.hm-wrap{overflow-x:auto;padding-bottom:2px;margin:2px 0 0}
-.hm-wrap svg{display:block;width:100%;height:auto;min-width:520px}
+.hm-wrap{overflow:clip;padding-bottom:2px;margin:2px 0 0}
+.hm-wrap svg{display:block;width:100%;height:auto}
 .hm-wrap svg rect.dc{transition:opacity .12s}
 .hm-wrap svg rect.dc:hover{stroke:var(--acc);stroke-width:1.3}
 .hm-legend{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);margin-top:12px}
@@ -555,44 +562,310 @@ nav button{flex:0 0 auto}
   h1{font-size:21px}
 }
 
-:root{--bg:#0e1518;--panel:#172024;--panel2:#1a272a;--bd:#304044;--mut:#afbcbd;--dim:#93a3a6;--acc:#9de6cd}
+/* Visual theme */
+:root{
+  color-scheme:dark;
+  --bg:#0e1518; --panel:#172024; --panel2:#1a272a; --bd:#304044;
+  --tx:#e6edf3; --mut:#afbcbd; --dim:#93a3a6;
+  --acc:#9de6cd; --exp:#34d399; --inc:#f4726b; --amb:#fbbf24;
+  --field:#0e141c; --rowHover:#202e31;
+}
+body{font-family:system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif}
 body::before{display:none}
-.wrap{max-width:1200px}
-header{align-items:center;padding-bottom:4px}
-h1{font-family:Georgia,"Songti SC",SimSun,serif;font-size:36px;letter-spacing:.06em}
-h1 .dot{width:5px;height:29px;border-radius:2px;box-shadow:none}
-h1 .brandtag{font:500 13px/1.6 system-ui,sans-serif;border:0;color:var(--mut)}
-.kpis{gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
-.kpi{background:var(--panel2);border:0;border-radius:0;padding:17px 20px}
-.kpi .val{font-size:clamp(19px,2.3vw,29px)}
-nav{margin-bottom:18px;padding:5px;gap:3px;background:#111c1f;border:1px solid var(--bd);border-radius:12px}
-nav button{border:0;margin:0;border-radius:8px;padding:8px 15px}
-nav button.on{background:var(--acc);color:#102a24;font-weight:650}
-.card h2{font-size:17px}
+.wrap{max-width:1280px;padding-inline:36px}
+header{
+  position:relative;overflow:hidden;isolation:isolate;
+  align-items:center;margin-top:28px;padding:26px 30px;border:1px solid var(--bd);border-radius:20px;
+  background:linear-gradient(110deg,#1a272a 0%,#1a2a2e 60%,#203739 100%);
+}
+header::after{
+  content:"";position:absolute;z-index:-1;inset:0 0 0 49%;pointer-events:none;
+  background:repeating-linear-gradient(125deg,transparent 0 21px,#9de6cd13 22px 23px,transparent 24px 34px);
+  mask-image:linear-gradient(90deg,transparent,#000);
+}
+h1{font-family:"Songti SC",SimSun,Georgia,serif;font-size:38px;font-weight:700;letter-spacing:.04em}
+h1 .dot{
+  position:relative;width:31px;height:31px;border-radius:9px;box-shadow:none;
+  background:#9de6cd;color:#102a24;flex:none;
+}
+h1 .dot::before,h1 .dot::after{
+  content:"";position:absolute;left:8px;width:15px;height:2px;border-radius:2px;background:currentColor;
+}
+h1 .dot::before{top:11px}
+h1 .dot::after{top:17px;width:10px}
+h1 .brandtag{font:500 13px system-ui,sans-serif;letter-spacing:0;color:var(--mut);border:0}
+.sub{margin-top:5px;font-size:12px;font-variant-numeric:tabular-nums}
+.hlink{color:var(--tx);background:#172024;border-color:#40575a;padding:8px 13px}
+.kpis{gap:12px;margin:16px 0 21px}
+.kpi{min-width:0;border-radius:14px;background:var(--panel);padding:15px 17px;box-shadow:0 5px 16px #0002}
+.kpi:first-child{border-color:#3c6258;background:linear-gradient(130deg,#1c302b,var(--panel))}
+.kpi .lbl{font-size:12px;gap:8px}
+.kpi .lbl i{width:7px;height:7px;border-radius:50%}
+.kpi .val{font-size:clamp(20px,2.55vw,32px);font-weight:680;letter-spacing:-.045em;line-height:1.15;margin-top:9px}
+.kpi .foot{font-size:11.5px;margin-top:8px}
+nav[aria-label="账本页面"]{
+  padding:5px;gap:3px;margin-bottom:17px;border:1px solid var(--bd);border-radius:13px;
+  background:#111c1ff5;box-shadow:0 4px 18px #0003;
+}
+nav[aria-label="账本页面"] button{
+  margin:0;border:0;border-radius:8px;padding:8px 15px;font-weight:550;white-space:nowrap;
+}
+nav[aria-label="账本页面"] button:hover{background:var(--panel2)}
+nav[aria-label="账本页面"] button.on{background:var(--acc);color:#102a24;font-weight:700}
+.card{min-width:0;padding:21px 23px;border-radius:16px;box-shadow:0 7px 24px #0002}
+.card h2{font-size:18px;font-weight:700;letter-spacing:.02em}
+.card .hint{color:var(--mut);line-height:1.65;margin:4px 0 15px}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.card-title .legend{margin:0;gap:13px}
+#c-month{border:1px solid var(--bd);border-radius:12px;background:var(--field);padding:7px 9px 0}
+#c-month svg{min-width:690px}
+#c-month svg .clk:hover rect{opacity:1;stroke:var(--tx);stroke-width:.75px}
+.legend{flex-wrap:wrap}
+.tw{margin:0;border:1px solid var(--bd);padding:0;border-radius:11px;scrollbar-color:#425b5f var(--field)}
+th{background:var(--panel2);color:var(--mut);font-weight:650}
+td{border-color:#304044}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--rowHover)}
+input[type=text],input[type=date],input[type=number],select,.chip,.pager button,.chk label,.res div,.dstat div{
+  background:var(--field);
+}
+input,select,.chip{max-width:100%}
+.chip.on{background:#9de6cd22;border-color:#9de6cd66}
+.ins-grid{gap:10px}
+.ins{background:var(--field);border-radius:10px;padding-left:16px}
+.ins.warn{margin-bottom:0}
+.dbox{background:var(--panel);border-color:var(--bd)}
+.bar .tr{background:#26383c;height:14px}
+.bar .fl{background:linear-gradient(90deg,#059669,var(--exp))}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(min-width:900px){
+@media(min-width:940px){
   #ov.on{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
-  #ov .card{margin:0;min-width:0}
+  #ov .card{margin:0}
   #ov .card:nth-child(-n+2){grid-column:1/-1}
 }
-@media(max-width:620px){
-  .wrap{padding:0 12px}header{padding-top:20px}h1{font-size:28px}
-  .hlink{display:inline-flex}.kpis{margin:16px 0}.kpi{padding:12px}
-  nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-  nav button{font-size:12px;padding:8px 0;white-space:nowrap}
-  .card{padding:15px}.tw{margin:0 -15px;padding:0 15px}
+@media(max-width:700px){
+  .wrap{padding:0 12px}
+  header{margin-top:12px;padding:17px 13px;border-radius:14px;gap:8px}
+  h1{font-size:27px;gap:7px}
+  h1 .dot{width:26px;height:26px}
+  h1 .dot::before,h1 .dot::after{left:6px}
+  h1 .dot::before{top:9px}
+  h1 .dot::after{top:15px}
+  h1 .brandtag{font-size:11px;padding:0}
+  .hlink{display:inline-flex;padding:6px 8px;font-size:11px}
+  .sub{font-size:11px}
+  .kpis{margin:10px 0 13px;gap:8px}
+  .kpi{padding:11px 9px;border-radius:11px}
+  .kpi .val{font-size:clamp(16px,5.3vw,23px)}
+  nav[aria-label="账本页面"]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  nav[aria-label="账本页面"] button{padding:8px 0;font-size:11.5px}
+  .card{padding:14px 12px;border-radius:13px}
+  .card h2{font-size:16px}
+  .card .hint{margin-bottom:11px}
+  .card-title .legend{font-size:11px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){section{animation:none}}
+/* Glass surfaces */
+:root{
+  --bg:#0a191e;--panel:#142b30;--panel2:#1a3438;--bd:#385557;
+  --field:#0d2227;--rowHover:#1c393b;--mut:#c0d4d2;--dim:#a3bcb9;
+  --glass-edge:rgba(184,245,229,.25);--glass-light:rgba(224,255,248,.25);
+}
+body{
+  background:
+    radial-gradient(ellipse at 15% 0%,#1d484b 0%,transparent 43rem),
+    radial-gradient(ellipse at 94% 12%,#173844 0%,transparent 54rem),
+    linear-gradient(#102329,#0a191e 64rem);
+  background-repeat:no-repeat;
+}
+header{
+  border-color:var(--glass-edge);border-radius:27px;
+  background:linear-gradient(122deg,#28535699,#16333fbb 53%,#1d444bcc);
+  box-shadow:inset 0 1px 0 var(--glass-light),0 14px 34px #03111766;
+}
+header::after{
+  inset:-32% -10% -50% 38%;mask-image:linear-gradient(115deg,transparent,#000 35%);
+  background:
+    repeating-radial-gradient(ellipse at 80% 100%,transparent 0 18px,#b9ffed24 21px,transparent 24px 42px),
+    radial-gradient(ellipse at 74% 75%,#89ffe632,transparent 56%);
+  transform:rotate(-12deg);
+}
+h1 .dot{
+  background:linear-gradient(145deg,#d4fff2,#67c7ac);
+  box-shadow:inset 0 1px 1px #fff9,0 3px 10px #001c1b7a;
+}
+.hlink,.chip,.pager button{
+  background:linear-gradient(160deg,#d3ffec1e,#b3ecd508);
+  border-color:var(--glass-edge);
+  box-shadow:inset 0 1px 0 #e6fff323,0 3px 10px #08171a44;
+}
+.chip.on{background:linear-gradient(145deg,#aef8de45,#aef8de14);border-color:#a3edcf82}
+.kpi,.kpi:first-child{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-color:var(--glass-edge);border-radius:17px;
+  background:linear-gradient(142deg,#26464ace,#142a32f2 72%);
+  box-shadow:inset 0 1px 0 var(--glass-light),0 9px 24px #06141966;
+}
+.kpi:first-child{background:linear-gradient(142deg,#2d564ddc,#17363af5 72%)}
+.kpi::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 155px 100px at var(--shine-x,86%) var(--shine-y,0%),#c1ffec2b,transparent);
+}
+nav[aria-label="账本页面"]{
+  background:#153034b8;border-color:var(--glass-edge);border-radius:16px;
+  backdrop-filter:blur(22px) saturate(155%);
+  box-shadow:inset 0 1px 0 var(--glass-light),0 10px 25px #06141788;
+}
+nav[aria-label="账本页面"] button{flex:0 1 auto;position:relative;border-radius:11px}
+nav[aria-label="账本页面"] button:hover{background:#ccffef1b}
+nav[aria-label="账本页面"] button.on{
+  background:linear-gradient(150deg,#d9fff3,#8ddbc2 53%,#78c7b0);
+  box-shadow:inset 0 1px 1px #fffdf5,0 3px 11px #001d1c91;
+}
+.card{
+  border-color:var(--glass-edge);border-radius:19px;
+  background:linear-gradient(157deg,#224247e8,#122930f6 66%);
+  box-shadow:inset 0 1px 0 #caffec25,0 8px 24px #06131866;
+}
+#c-month,.tw{border-color:#426465}
+#c-month{background:linear-gradient(150deg,#142e33,#0c2329)}
+th{background:#214044}
+.ins,.dstat div{background:linear-gradient(150deg,#203f42,#11282d)}
+.dbox{
+  background:linear-gradient(145deg,#25454af2,#112a30f2);
+  backdrop-filter:blur(22px);border-color:var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-light),0 18px 55px #0009;
+}
+@media(max-width:700px){
+  header{border-radius:19px}
+  .kpi,.card{border-radius:14px}
+  nav[aria-label="账本页面"]{border-radius:14px}
+}
+#hm .card{overflow:hidden}
+#hm-grid{
+  position:relative;isolation:isolate;
+  border:1px solid #719b94;border-radius:17px;padding:10px 10px 7px;
+  background:
+    repeating-radial-gradient(ellipse at 25% 100%,transparent 0 30px,#98f5de1c 33px,transparent 38px 55px),
+    radial-gradient(ellipse at 25% 110%,#235d60,#133439 68%);
+  box-shadow:inset 0 0 22px #8feadb2e,inset 0 1px 2px #d6ffe36e;
+}
+#hm-grid svg{position:relative;z-index:1}
+#hm-grid .water-ring{
+  position:absolute;left:0;top:0;width:100px;height:100px;pointer-events:none;border-radius:50%;
+  border:1px solid #c5fff0;box-shadow:0 0 12px #a0ffeb8c,inset 0 0 8px #a0ffeb66;
+  animation:water-ring 840ms cubic-bezier(.2,.7,.2,1) forwards;
+}
+#hm-grid .water-ring + .water-ring{animation-delay:100ms}
+@keyframes water-ring{
+  from{transform:translate(-50%,-50%) scale(.12);opacity:.9}
+  to{transform:translate(-50%,-50%) scale(1.45);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #hm-grid .water-ring{display:none}
+}
+/* Theme selector and the warm glass palette */
+.header-tools{display:flex;align-items:center;gap:10px;flex:none}
+.header-tools .hlink{margin-top:0}
+.theme-switch{
+  display:flex;gap:3px;border:1px solid var(--glass-edge);border-radius:12px;
+  padding:3px;background:var(--field);white-space:nowrap;
+}
+.theme-switch button{
+  color:var(--mut);background:none;border:0;border-radius:8px;
+  font:inherit;font-size:12px;padding:5px 10px;cursor:pointer;
+}
+.theme-switch button:hover{color:var(--tx)}
+.theme-switch button[aria-pressed="true"]{background:var(--acc);color:var(--bg);font-weight:700}
+
+:root[data-theme="warm"]{
+  color-scheme:light;
+  --bg:#faf1e8;--panel:#fff9f3;--panel2:#f3e7dc;--bd:#d9c5b8;
+  --tx:#31241f;--mut:#5e4941;--dim:#69534a;
+  --acc:#a7422b;--exp:#277252;--inc:#b73834;--amb:#89520c;--blu:#365f85;
+  --field:#fff9f4;--rowHover:#f8ebe0;
+  --glass-edge:rgba(133,78,56,.27);--glass-light:rgba(255,255,255,.86);
+}
+[data-theme="warm"] body{
+  background:
+    radial-gradient(ellipse at 12% 0%,#f4bc9fbd,transparent 52rem),
+    radial-gradient(ellipse at 91% 7%,#d8e1efb0,transparent 44rem),
+    linear-gradient(#f7e7dc,#fbf5ee 66rem);
+}
+[data-theme="warm"] header{
+  background:linear-gradient(115deg,#fff5eadc,#f4c7b0e8 65%,#eab098db);
+  box-shadow:inset 0 1px 0 var(--glass-light),0 12px 32px #87452325;
+}
+[data-theme="warm"] header::after{
+  background:repeating-radial-gradient(ellipse at 80% 100%,transparent 0 18px,#fff4e480 21px,transparent 24px 42px);
+}
+[data-theme="warm"] h1 .dot{background:linear-gradient(145deg,#f6b092,#bb5437);color:#401a12}
+[data-theme="warm"] .kpi{background:linear-gradient(145deg,#fffdfa,#f6e5da)}
+[data-theme="warm"] .kpi:nth-child(1){background:linear-gradient(145deg,#fcfff6,#e6eddb)}
+[data-theme="warm"] .kpi:nth-child(3){background:linear-gradient(145deg,#fcfcff,#e6ebf4)}
+[data-theme="warm"] .kpi::before{background:radial-gradient(ellipse 155px 100px at var(--shine-x,86%) var(--shine-y,0%),#ffffffc9,transparent)}
+[data-theme="warm"] nav[aria-label="账本页面"]{background:#fff6edd9}
+[data-theme="warm"] nav[aria-label="账本页面"] button:hover{background:#edc9b66b}
+[data-theme="warm"] nav[aria-label="账本页面"] button.on{
+  color:#4a2218;background:linear-gradient(145deg,#ffebda,#edb295);
+  box-shadow:inset 0 1px 1px #fff9f1,0 3px 10px #995f4338;
+}
+[data-theme="warm"] .card,[data-theme="warm"] .dbox{background:linear-gradient(150deg,#fffdfa,#f9ece3)}
+[data-theme="warm"] :is(.card,.kpi,.dbox,nav[aria-label="账本页面"]){
+  box-shadow:inset 0 1px 0 var(--glass-light),0 6px 22px #75412719;
+}
+[data-theme="warm"] :is(#c-month,.ins,.dstat div){background:linear-gradient(145deg,#fffdf9,#f9eee4)}
+[data-theme="warm"] :is(#c-month,.tw,td){border-color:var(--bd)}
+[data-theme="warm"] th{background:var(--panel2)}
+[data-theme="warm"] :is(.hlink,.chip,.pager button,.sheet-head,.back,.tier,.tchip,.st-bar,.go-bar,.bg-help,.cr-opt,.cr-scope label,#iv-fund input,.iv-p input,.brow input){background:var(--field)}
+[data-theme="warm"] :is(.chip.on,.cr-opt.on,.cr-scope label.on){background:#f6ddcf;border-color:#bb795e}
+[data-theme="warm"] input[type=date]{color-scheme:light}
+[data-theme="warm"] :is(.bar .tr,.dbar,.bg-track,.brow .pr,.tier .tk){background:#eadbd0}
+[data-theme="warm"] :is(.bar .fl,.dbar i,.bg-track:not(.over) i,.brow:not(.over) .pr i){background:linear-gradient(90deg,#74a788,#32906d)}
+[data-theme="warm"] :is(.warn,.warn b,.bg-help kbd){color:var(--amb)}
+[data-theme="warm"] .tag{background:#efe5db}
+[data-theme="warm"] .tag.wx{background:#dfeedd;color:#24684b}
+[data-theme="warm"] .tag.ali{background:#e2e9f6;color:#2f5079}
+[data-theme="warm"] .tag.med0{background:#eee4f7;color:#634283}
+[data-theme="warm"] #hm-grid{
+  border-color:#9bb7c6;
+  background:
+    repeating-radial-gradient(ellipse at 25% 105%,transparent 0 30px,#f9fbff91 33px,transparent 38px 55px),
+    radial-gradient(ellipse at 20% 100%,#c3dde5,#e9eff6 74%);
+  box-shadow:inset 0 1px 4px #fbfdff;
+}
+[data-theme="warm"] #hm-grid .water-ring{border-color:#527989;box-shadow:0 0 10px #f6fdff}
+[data-theme="warm"] svg text[fill="#5f6d7e"],
+[data-theme="warm"] svg text[fill="#6b7a8c"]{fill:var(--dim)}
+[data-theme="warm"] svg line[stroke^="rgba(255,255,255,"],
+[data-theme="warm"] svg line[stroke="#1b2532"]{stroke:var(--bd)}
+[data-theme="warm"] svg [stroke="#5eead4"]{stroke:var(--acc)}
+[data-theme="warm"] svg [fill="#5eead4"]{fill:var(--acc)}
+@media(max-width:700px){
+  .header-tools{gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
+  .theme-switch button{padding:4px 7px}
+}
+@media(max-width:480px){
+  header{flex-wrap:wrap}
+  header .ht{flex-basis:100%}
+  .header-tools{justify-content:flex-start}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="ht">
-    <h1><span class="dot"></span>碎银<span class="brandtag">个人账本</span></h1>
+    <h1><span class="dot" aria-hidden="true"></span>碎银<span class="brandtag">个人账本</span></h1>
     <div class="sub" id="sub"></div>
   </div>
-  <a class="hlink" href="使用说明.html" title="功能在哪、口径怎么算、怎么更新数据">使用说明 ↗</a>
+  <div class="header-tools">
+    <div class="theme-switch" role="group" aria-label="看板配色">
+      <button type="button" data-theme-choice="green" aria-pressed="true">深青</button>
+      <button type="button" data-theme-choice="warm" aria-pressed="false">暖橙</button>
+    </div>
+    <a class="hlink" href="使用说明.html" title="功能在哪、口径怎么算、怎么更新数据">使用说明 ↗</a>
+  </div>
 </header>
 
 <div class="kpis" id="kpis"></div>
@@ -612,18 +885,20 @@ nav button.on{background:var(--acc);color:#102a24;font-weight:650}
 
 <section id="ov" class="on">
   <div class="card">
-    <h2>月度收支趋势</h2>
-    <div class="hint">柱为当月收入与支出，折线为当月净额。2025-10 之前只有微信单一渠道，可与之后的月份对比但需注意口径差异。<b style="color:var(--acc)">点击任意一根柱子可进入该月详情。</b></div>
-    <div class="chart" id="c-month"></div>
-    <div class="legend">
-      <span><i style="background:var(--exp)"></i>支出</span>
-      <span><i style="background:var(--inc)"></i>收入</span>
-      <span><i style="background:var(--acc)"></i>净额</span>
+    <div class="card-title">
+      <h2>月度收支趋势</h2>
+      <div class="legend">
+        <span><i style="background:var(--exp)"></i>支出</span>
+        <span><i style="background:var(--inc)"></i>收入</span>
+        <span><i style="background:var(--acc)"></i>净额</span>
+      </div>
     </div>
+    <div class="hint">点击柱形查看当月明细。</div>
+    <div class="chart" id="c-month"></div>
   </div>
   <div class="card">
     <h2>近期支出观察</h2>
-    <div class="hint">按最近几个月的交易统计。</div>
+
     <div class="ins-grid" id="insights"></div>
   </div>
   <div class="card">
@@ -633,7 +908,7 @@ nav button.on{background:var(--acc);color:#102a24;font-weight:650}
   </div>
   <div class="card">
     <h2>渠道构成</h2>
-    <div class="hint">支付宝数据从 2025-10-29 起有官方回单，此前仅微信。<b style="color:var(--acc)">点击可查看该渠道明细。</b></div>
+    <div class="hint">点击可查看该渠道明细。</div>
     <div class="bars" id="b-ch"></div>
   </div>
 </section>
@@ -1387,7 +1662,8 @@ const pct = (a,b) => b ? (a/b*100).toFixed(1)+'%' : '0%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- header ---------- */
-$('#sub').innerHTML = `${D.meta.first} — ${D.meta.last} · 共 <b>${D.meta.count.toLocaleString()}</b> 笔 · 更新于 ${D.meta.exported}`;
+$('#sub').title = '更新于 ' + D.meta.exported;
+$('#sub').innerHTML = `${D.meta.first} — ${D.meta.last} · 共 <b>${D.meta.count.toLocaleString()}</b> 笔`;
 
 /* ---------- kpi ---------- */
 const net = D.meta.income - D.meta.expense;
@@ -1402,7 +1678,7 @@ $('#kpis').innerHTML = `
   <div class="val">${fmt(net)}</div>
   <div class="foot">收入 − 支出</div></div>
 <div class="kpi"><div class="lbl"><i style="background:var(--amb)"></i>不计收支</div>
-  <div class="val" style="font-size:18px">${fmt(D.meta.neutral)}</div>
+  <div class="val">${fmt(D.meta.neutral)}</div>
   <div class="foot">转账 / 理财等内部流水</div></div>`;
 
 /* ---------- monthly chart ---------- */
@@ -1424,8 +1700,8 @@ function drawMonth(){
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
   for(let i=0;i<=4;i++){
     const v = maxV*i/4, yy = y(v);
-    s += `<line x1="${P.l}" y1="${yy}" x2="${W-P.r}" y2="${yy}" stroke="#202b3a" stroke-width="1"/>`;
-    s += `<text x="${P.l-10}" y="${yy+4}" fill="#5f6d7e" font-size="11" text-anchor="end">${v>=10000?(v/10000).toFixed(1)+'万':Math.round(v)}</text>`;
+    s += `<line x1="${P.l}" y1="${yy}" x2="${W-P.r}" y2="${yy}" stroke="var(--bd)" stroke-width="1"/>`;
+    s += `<text x="${P.l-10}" y="${yy+4}" fill="var(--dim)" font-size="11" text-anchor="end">${v>=10000?(v/10000).toFixed(1)+'万':Math.round(v)}</text>`;
   }
   ms.forEach((m,i)=>{
     const o = D.monthly[m], cx = P.l + slot*i + slot/2;
@@ -1434,12 +1710,12 @@ function drawMonth(){
     s += `<rect x="${cx+1}" y="${y(o.i)}" width="${bw}" height="${Math.max(ih-(y(o.i)-P.t),0)}" fill="var(--inc)" rx="2" opacity=".85"><title>${m} 收入 ${fmt(o.i)}（${o.ic} 笔）</title></rect>`;
     s += `</g>`;
     if(i%3===0 || i===n-1){
-      s += `<text x="${cx}" y="${H-16}" fill="#5f6d7e" font-size="10.5" text-anchor="middle">${m.slice(2)}</text>`;
+      s += `<text x="${cx}" y="${H-16}" fill="var(--dim)" font-size="10.5" text-anchor="middle">${m.slice(2)}</text>`;
     }
   });
   const pts = ms.map((m,i)=>[P.l+slot*i+slot/2, y(D.monthly[m].i - D.monthly[m].e)]);
-  s += `<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#5eead4" stroke-width="1.6" opacity=".9"/>`;
-  pts.forEach((p,i)=>{ s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="#0b0f14" stroke="#5eead4" stroke-width="1.6"><title>${ms[i]} 净额 ${fmt(D.monthly[ms[i]].i-D.monthly[ms[i]].e)}</title></circle>`; });
+  s += `<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="1.6" opacity=".9"/>`;
+  pts.forEach((p,i)=>{ s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="var(--field)" stroke="var(--acc)" stroke-width="1.6"><title>${ms[i]} 净额 ${fmt(D.monthly[ms[i]].i-D.monthly[ms[i]].e)}</title></circle>`; });
   s += `</svg>`;
   $('#c-month').innerHTML = s;
 }
@@ -1451,7 +1727,7 @@ drawMonth();
   let h = `<thead><tr><th class="l">年份</th><th>收入</th><th>支出</th><th>净额</th><th>笔数</th><th>日均支出</th></tr></thead><tbody>`;
   let ti=0,te=0,tn=0;
   ys.forEach(y=>{
-    const o=D.yearly[y], days = ({2023:347,2024:366,2025:365,2026:301})[y] || 365;
+    const o=D.yearly[y], days=Math.max(1,1+(Math.min(Date.parse(D.meta.last),Date.UTC(+y,11,31))-Math.max(Date.parse(D.meta.first),Date.UTC(+y,0,1)))/86400000);
     ti+=o.i; te+=o.e; tn+=o.ic+o.ec+o.nc;
     h += `<tr class="clk" data-drill="y|${y}"><td class="l">${y}</td><td class="num inc">${fmt(o.i)}</td><td class="num exp">${fmt(o.e)}</td>
       <td class="num" style="color:${o.i-o.e>=0?'var(--inc)':'var(--exp)'}">${fmt(o.i-o.e)}</td>
@@ -1800,7 +2076,7 @@ document.querySelectorAll('[data-preset]').forEach(btn=>{
     const p = btn.dataset.preset;
     if(p==='school'){ $('#l-start').value = L.start; $('#l-end').value = L.end; }
     else if(p==='all'){ $('#l-start').value = D.meta.first; $('#l-end').value = D.meta.last; }
-    else if(p==='year'){ $('#l-start').value = '2026-01-01'; $('#l-end').value = D.meta.last; }
+    else if(p==='year'){ $('#l-start').value = D.meta.last.slice(0,4)+'-01-01'; $('#l-end').value = D.meta.last; }
     else {
       const n = +p, s = new Date(last); s.setDate(s.getDate()-n+1);
       $('#l-start').value = fmtD(s); $('#l-end').value = D.meta.last;
@@ -1811,9 +2087,9 @@ document.querySelectorAll('[data-preset]').forEach(btn=>{
 computeLife();
 
 $('#l-note').innerHTML = `
-<p><b>数据来源</b>：微信支付官方导出 6 份 xlsx（按交易单号去重）、支付宝官方回单 2 份 csv（2025-10-29 起，带订单号与交易分类）、记账 App 同步 csv（仅保留 2025-10-28 之前）。记账 App 的合并账本仅用于交叉核对，未并入以免重复计数。</p>
+<p><b>数据来源</b>：公开版仅包含虚构示例。个人版使用你在本机导入的数据。</p>
 <p style="margin-top:8px"><b>分类怎么来的</b>：微信账单没有消费分类，这里的分类是按「交易对方 + 商品说明」的关键词规则推导的，不是银行 MCC。因此存在少量误判可能，例如「腾讯公益慈善基金会」曾被「基金」二字误判为投资理财，现已修正。</p>
-<p style="margin-top:8px"><b>口径差异</b>：2025-10 之前支付宝无数据，仅微信单渠道，因此跨年对比时早期月份天然偏低，不宜与之后直接比较。2026-09-10 起为在校期，此前含假期与集中置办。</p>
+<p>不同渠道的记录起止日期可能不同，跨月对比时请留意。</p>
 <p style="margin-top:8px"><b>「不计收支」</b>：转账、零钱通/余额宝申赎、信用卡还款等从左口袋到右口袋的流水，单独统计，不虚增收入或支出。</p>`;
 
 /* ---------- tabs ---------- */
@@ -3794,6 +4070,58 @@ window.__v4 = { TIER: TIER, stBounds: stBounds, cpStat: cpStat, render: function
   };
 })();
 
+</script>
+<script>
+/* Pointer highlights are decorative. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.getElementById('kpis').addEventListener('pointermove', event => {
+    const card = event.target.closest('.kpi');
+    if (!card || event.pointerType !== 'mouse') return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--shine-x', (event.clientX - bounds.left) + 'px');
+    card.style.setProperty('--shine-y', (event.clientY - bounds.top) + 'px');
+  }, {passive:true});
+
+  const calendarSurface = document.getElementById('hm-grid');
+  let lastRipple = 0;
+  function rippleAt(event) {
+    if (!event.target.closest('.dc') || performance.now() - lastRipple < 180) return;
+    lastRipple = performance.now();
+    const bounds = calendarSurface.getBoundingClientRect();
+    for (let i = 0; i < 2; i++) {
+      const ring = document.createElement('span');
+      ring.className = 'water-ring';
+      ring.setAttribute('aria-hidden', 'true');
+      ring.style.left = (event.clientX - bounds.left) + 'px';
+      ring.style.top = (event.clientY - bounds.top) + 'px';
+      calendarSurface.append(ring);
+      setTimeout(() => ring.remove(), 1050);
+    }
+  }
+  calendarSurface.addEventListener('pointerover', event => {
+    if (event.pointerType === 'mouse') rippleAt(event);
+  }, {passive:true});
+  calendarSurface.addEventListener('pointerdown', rippleAt, {passive:true});
+}
+</script>
+<script>
+const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
+const themeRoot = document.documentElement;
+function syncThemeButtons() {
+  const active = themeRoot.dataset.theme || 'green';
+  for (const button of themeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === active));
+  }
+}
+for (const button of themeButtons) {
+  button.addEventListener('click', () => {
+    const choice = button.dataset.themeChoice;
+    themeRoot.dataset.theme = choice;
+    syncThemeButtons();
+    try { localStorage.setItem('suiyin.theme', choice); } catch {}
+  });
+}
+syncThemeButtons();
 </script>
 </body>
 </html>

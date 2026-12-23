@@ -20,8 +20,8 @@ nav button{flex:0 0 auto}
 .ins .s b{color:var(--tx);font-weight:600}
 
 /* ---------- 消费日历 ---------- */
-.hm-wrap{overflow-x:auto;padding-bottom:2px;margin:2px 0 0}
-.hm-wrap svg{display:block;width:100%;height:auto;min-width:520px}
+.hm-wrap{overflow:clip;padding-bottom:2px;margin:2px 0 0}
+.hm-wrap svg{display:block;width:100%;height:auto}
 .hm-wrap svg rect.dc{transition:opacity .12s}
 .hm-wrap svg rect.dc:hover{stroke:var(--acc);stroke-width:1.3}
 .hm-legend{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);margin-top:12px}
